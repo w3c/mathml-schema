@@ -1666,13 +1666,16 @@ before including this DTD
 
 <!ELEMENT %mstack.qname; (%MstackExpression;)*>
 
-<!ATTLIST %mstack.qname;
+<!ENTITY % mstack.attributes "
   %CommonAtt;
   %CommonPresAtt;
   align CDATA #IMPLIED
   stackalign (left|center|right|decimalpoint) #IMPLIED
   charalign (left|center|right) #IMPLIED
-  charspacing CDATA #IMPLIED>
+  charspacing CDATA #IMPLIED">
+
+<!ATTLIST %mstack.qname;
+ %mstack.attributes;>
 
 <!ELEMENT %mlongdiv.qname; ((%MstackExpression;),(%MstackExpression;),
                           (%MstackExpression;)+)>
@@ -1684,7 +1687,7 @@ before including this DTD
   shift %integer; #IMPLIED">
 
 <!ATTLIST %mlongdiv.qname;
-  %msgroup.attributes;
+  %mstack.attributes;
   longdivstyle CDATA #IMPLIED>
 
 <!ELEMENT %msgroup.qname; (%MstackExpression;)*>
