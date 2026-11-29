@@ -316,7 +316,7 @@ mstack.attributes =
 
 mlongdiv = element mlongdiv {mlongdiv.attributes, MstackExpression,MstackExpression,MstackExpression+}
 mlongdiv.attributes = 
-  msgroup.attributes,
+  mstack.attributes,
   attribute longdivstyle {"lefttop" | "stackedrightright" | "mediumstackedrightright" | "shortstackedrightright" | "righttop" | "left/\right" | "left)(right" | ":right=right" | "stackedleftleft" | "stackedleftlinetop"}?
 
 

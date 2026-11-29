@@ -1306,7 +1306,7 @@
     </element>
   </define>
   <define name="mlongdiv.attributes">
-    <ref name="msgroup.attributes"/>
+    <ref name="mstack.attributes"/>
     <optional>
       <attribute name="longdivstyle">
         <choice>
