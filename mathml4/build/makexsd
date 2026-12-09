@@ -6,6 +6,8 @@ cd rnc
 
 echo trang
 java -jar ../build/trang.jar mathml4-core.rnc ../xsd/mathml4-core.xsd
+rm ../xsd/svg.xsd
+sed -i -e 's/svg.xsd"/mathml4-svg.xsd"/' ../xsd/mathml4-core.xsd
 
 exit
 
