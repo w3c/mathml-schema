@@ -627,6 +627,7 @@
   <define name="mo">
     <element name="mo">
       <ref name="mo.attributes"/>
+      <ref name="DeprecatedMoAtt"/>
       <ref name="token.content"/>
     </element>
   </define>
@@ -678,6 +679,18 @@
     </optional>
     <optional>
       <attribute name="movablelimits">
+        <ref name="mathml-boolean"/>
+      </attribute>
+    </optional>
+  </define>
+  <define name="DeprecatedMoAtt">
+    <optional>
+      <attribute name="fence">
+        <ref name="mathml-boolean"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="separator">
         <ref name="mathml-boolean"/>
       </attribute>
     </optional>

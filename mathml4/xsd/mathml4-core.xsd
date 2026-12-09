@@ -309,6 +309,7 @@
       <xs:complexContent>
         <xs:extension base="m:token.content">
           <xs:attributeGroup ref="m:mo.attributes"/>
+          <xs:attributeGroup ref="m:DeprecatedMoAtt"/>
         </xs:extension>
       </xs:complexContent>
     </xs:complexType>
@@ -332,6 +333,10 @@
     <xs:attribute name="minsize" type="m:length-percentage"/>
     <xs:attribute name="largeop" type="m:mathml-boolean"/>
     <xs:attribute name="movablelimits" type="m:mathml-boolean"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="DeprecatedMoAtt">
+    <xs:attribute name="fence" type="m:mathml-boolean"/>
+    <xs:attribute name="separator" type="m:mathml-boolean"/>
   </xs:attributeGroup>
   <xs:element name="mtext" substitutionGroup="m:TokenExpression">
     <xs:complexType>

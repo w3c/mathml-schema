@@ -5,8 +5,9 @@
 cd rnc
 
 echo trang
-java -jar ../build/trang.jar mathml4-legacy.rnc mathml4-legacy.xsd
+java -jar ../build/trang.jar mathml4-core.rnc ../xsd/mathml4-core.xsd
 
+exit
 
 echo saxon
 

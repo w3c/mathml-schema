@@ -222,7 +222,7 @@ mn = element mn {mn.attributes, token.content}
 mn.attributes = 
   MathMLPGlobalAttributes
 
-mo = element mo {mo.attributes, token.content}
+mo = element mo {mo.attributes, DeprecatedMoAtt, token.content}
 mo.attributes = 
   MathMLPGlobalAttributes,
   attribute form {"prefix" | "infix" | "postfix"}?,
@@ -234,6 +234,10 @@ mo.attributes =
   attribute minsize {length-percentage}?,
   attribute largeop {mathml-boolean}?,
   attribute movablelimits {mathml-boolean}?
+
+DeprecatedMoAtt =
+  attribute fence {mathml-boolean}?,
+  attribute separator {mathml-boolean}?
 
 
 mtext = element mtext {mtext.attributes, token.content}
