@@ -191,13 +191,12 @@
   </xs:element>
   <xs:group name="anyElement">
     <xs:sequence>
-      <xs:any processContents="skip"/>
+      <xs:any processContents="lax"/>
     </xs:sequence>
   </xs:group>
   <xs:element name="annotation-xml">
     <xs:complexType>
       <xs:choice>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="m:MathExpression"/>
         <xs:group minOccurs="0" maxOccurs="unbounded" ref="m:anyElement"/>
       </xs:choice>
       <xs:attributeGroup ref="m:annotation-xml.attributes"/>
