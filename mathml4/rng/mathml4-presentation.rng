@@ -24,6 +24,17 @@
         <param name="pattern">\s*([\+\-]?[0-9]*([0-9]\.?|\.[0-9])[0-9]*\s*((%?\s*(height|depth|width)?)|r?em|ex|in|cm|mm|p[xtc]|Q|v[hw]|vmin|vmax|%|((negative)?((very){0,2}thi(n|ck)|medium)mathspace))?)\s*</param>
       </data>
     </define>
+    <!-- href is in MathMLPGlobalAttributes -->
+    <define name="a.attributes">
+      <ref name="MathMLPGlobalAttributes"/>
+      <ref name="MathMLlink.attributes"/>
+    </define>
+    <!-- Core also allows an empty maction -->
+    <define name="maction.content">
+      <oneOrMore>
+        <ref name="MathMalignExpression"/>
+      </oneOrMore>
+    </define>
   </include>
   <define name="NonMathMLAtt">
     <attribute>
@@ -48,6 +59,40 @@
         <data type="anyURI"/>
       </attribute>
     </optional>
+    <optional>
+      <attribute name="scriptsizemultiplier">
+        <ref name="number"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="scriptminsize">
+        <ref name="length-percentage"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="infixlinebreakstyle">
+        <choice>
+          <value>before</value>
+          <value>after</value>
+          <value>duplicate</value>
+        </choice>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="decimalcharacter">
+        <ref name="character"/>
+      </attribute>
+    </optional>
+  </define>
+  <define name="mathsize.values" combine="choice">
+    <choice>
+      <value>small</value>
+      <value>normal</value>
+      <value>big</value>
+    </choice>
+  </define>
+  <define name="maxsize.values" combine="choice">
+    <value>infinity</value>
   </define>
   <define name="MathMalignExpression" combine="choice">
     <ref name="MalignExpression"/>
@@ -232,11 +277,6 @@
     <optional>
       <attribute name="accent">
         <ref name="mathml-boolean"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="maxsize">
-        <value>infinity</value>
       </attribute>
     </optional>
   </define>
@@ -452,34 +492,7 @@
     </optional>
   </define>
   <define name="mstyle.attributes" combine="interleave">
-    <ref name="mstyle.specificattributes"/>
     <ref name="mstyle.generalattributes"/>
-  </define>
-  <define name="mstyle.specificattributes">
-    <optional>
-      <attribute name="scriptsizemultiplier">
-        <ref name="number"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="scriptminsize">
-        <ref name="length-percentage"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="infixlinebreakstyle">
-        <choice>
-          <value>before</value>
-          <value>after</value>
-          <value>duplicate</value>
-        </choice>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="decimalpoint">
-        <ref name="character"/>
-      </attribute>
-    </optional>
   </define>
   <define name="mstyle.generalattributes">
     <optional>
@@ -600,14 +613,6 @@
     <optional>
       <attribute name="depth">
         <ref name="length-percentage"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="dir">
-        <choice>
-          <value>ltr</value>
-          <value>rtl</value>
-        </choice>
       </attribute>
     </optional>
     <optional>
@@ -801,40 +806,6 @@
       </attribute>
     </optional>
     <optional>
-      <attribute name="mathsize">
-        <choice>
-          <value>small</value>
-          <value>normal</value>
-          <value>big</value>
-          <ref name="length-percentage"/>
-        </choice>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="mathvariant">
-        <choice>
-          <value>normal</value>
-          <value>bold</value>
-          <value>italic</value>
-          <value>bold-italic</value>
-          <value>double-struck</value>
-          <value>bold-fraktur</value>
-          <value>script</value>
-          <value>bold-script</value>
-          <value>fraktur</value>
-          <value>sans-serif</value>
-          <value>bold-sans-serif</value>
-          <value>sans-serif-italic</value>
-          <value>sans-serif-bold-italic</value>
-          <value>monospace</value>
-          <value>initial</value>
-          <value>tailed</value>
-          <value>looped</value>
-          <value>stretched</value>
-        </choice>
-      </attribute>
-    </optional>
-    <optional>
       <attribute name="minlabelspacing">
         <ref name="length-percentage"/>
       </attribute>
@@ -989,12 +960,14 @@
     </optional>
   </define>
   <define name="math.attributes" combine="interleave">
-    <ref name="mstyle.specificattributes"/>
-  </define>
-  <define name="math.attributes" combine="interleave">
     <ref name="mstyle.generalattributes"/>
   </define>
   <define name="math.attributes" combine="interleave">
+    <optional>
+      <attribute name="maxwidth">
+        <ref name="length-percentage"/>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="overflow">
         <choice>
@@ -1006,6 +979,65 @@
         </choice>
       </attribute>
     </optional>
+    <optional>
+      <attribute name="altimg">
+        <data type="anyURI"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="altimg-width">
+        <ref name="length-percentage"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="altimg-height">
+        <ref name="length-percentage"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="altimg-valign">
+        <choice>
+          <ref name="length-percentage"/>
+          <value>top</value>
+          <value>middle</value>
+          <value>bottom</value>
+        </choice>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="cdgroup">
+        <data type="anyURI"/>
+      </attribute>
+    </optional>
+  </define>
+  <!-- Annotation keys, and references to external annotations -->
+  <define name="annotation.keyattributes">
+    <optional>
+      <attribute name="definitionURL">
+        <data type="anyURI"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="cd">
+        <data type="NCName"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="name">
+        <data type="NCName"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="src">
+        <data type="anyURI"/>
+      </attribute>
+    </optional>
+  </define>
+  <define name="annotation.attributes" combine="interleave">
+    <ref name="annotation.keyattributes"/>
+  </define>
+  <define name="annotation-xml.attributes" combine="interleave">
+    <ref name="annotation.keyattributes"/>
   </define>
   <define name="mfenced">
     <element name="mfenced">
@@ -1199,11 +1231,6 @@
     </optional>
     <optional>
       <attribute name="equalcolumns">
-        <ref name="mathml-boolean"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="displaystyle">
         <ref name="mathml-boolean"/>
       </attribute>
     </optional>
@@ -1406,11 +1433,6 @@
             </choice>
           </zeroOrMore>
         </list>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="scriptsizemultiplier">
-        <ref name="number"/>
       </attribute>
     </optional>
   </define>

@@ -21,17 +21,23 @@ include "mathml4-strict-content.rnc"{
   csymbol.attributes = CommonAtt, DefEncAtt, attribute type {text}?,cd?
   csymbol.content = (text | PresentationExpression)* 
 
-  annotation-xml.attributes |= CommonAtt, cd?, name?, encoding?
+  annotation.attributes &= CommonAtt, DefEncAtt, cd?, name?, src
 
-  bvar = element bvar {CommonAtt, ((ci | semantics-ci) & degree?)}
+  annotation-xml.attributes &= CommonAtt, DefEncAtt, cd?, name?, src
+
+  bvar = element bvar {CommonAtt, DefEncAtt, ((ci | semantics-ci) & degree?)}
 
   cbytes.attributes = CommonAtt, DefEncAtt
 
   cs.attributes = CommonAtt, DefEncAtt
 
+  cerror.attributes = CommonAtt, DefEncAtt
+
+  apply.attributes = CommonAtt, DefEncAtt
   apply.content = ContExp+ | (ContExp, BvarQ, Qualifier*, ContExp*)
 
-  bind.content = apply.content
+  bind.attributes = CommonAtt, DefEncAtt
+  bind.content = ContExp, bvar+, Qualifier*, ContExp+
 }
 
 NonMathMLAtt |= attribute (* - (local:*|m:*)) {xsd:string}
@@ -47,6 +53,7 @@ CommonAtt &=
                    MathMLDataAttributes,
                    attribute class {xsd:NCName}?,
                    attribute style {xsd:string}?,
+                   attribute lang {text}?,
                    attribute href {xsd:anyURI}?,
                    attribute intent {text}?,
                    attribute arg {xsd:NCName}?
@@ -54,26 +61,27 @@ CommonAtt &=
 base = attribute base {text}
 
 
-sep = element sep {empty}
+sep = element sep {CommonAtt, empty}
 PresentationExpression |= notAllowed
 DefEncAtt = attribute encoding {xsd:string}?,
             attribute definitionURL {xsd:anyURI}?
 
 
 DomainQ = (domainofapplication|condition|interval|(lowlimit,uplimit?))*
-domainofapplication = element domainofapplication {ContExp}
-condition = element condition {ContExp}
-uplimit = element uplimit {ContExp}
-lowlimit = element lowlimit {ContExp}
+domainofapplication = element domainofapplication {CommonAtt, ContExp}
+condition = element condition {CommonAtt, ContExp}
+uplimit = element uplimit {CommonAtt, ContExp}
+lowlimit = element lowlimit {CommonAtt, ContExp}
 
 Qualifier = DomainQ|degree|momentabout|logbase
-degree = element degree {ContExp}
-momentabout = element momentabout {ContExp}
-logbase = element logbase {ContExp}
+degree = element degree {CommonAtt, ContExp}
+momentabout = element momentabout {CommonAtt, ContExp}
+logbase = element logbase {CommonAtt, ContExp}
 
 type = attribute type {text}
+set.type = attribute type {"set" | "multiset"}
 order = attribute order {"numeric" | "lexicographic"}
-closure = attribute closure {text}
+closure = attribute closure {"open" | "closed" | "open-closed" | "closed-open"}
 
 
 ContExp |= piecewise
@@ -236,7 +244,7 @@ nary-setlist-constructor.class = set | \list
 ContExp |= nary-setlist-constructor.class
 
 
-set = element set { CommonAtt, DefEncAtt, type?, BvarQ*, DomainQ*, ContExp*}
+set = element set { CommonAtt, DefEncAtt, set.type?, BvarQ*, DomainQ*, ContExp*}
 \list = element \list { CommonAtt, DefEncAtt, order?, BvarQ*, DomainQ*, ContExp*}
 
 nary-set.class = union | intersect | cartesianproduct

@@ -23,6 +23,13 @@ mpadded-length-percentage = xsd:string {
   pattern = '\s*([\+\-]?[0-9]*([0-9]\.?|\.[0-9])[0-9]*\s*((%?\s*(height|depth|width)?)|r?em|ex|in|cm|mm|p[xtc]|Q|v[hw]|vmin|vmax|%|((negative)?((very){0,2}thi(n|ck)|medium)mathspace))?)\s*' 
 }
 
+# href is in MathMLPGlobalAttributes
+a.attributes = 
+  MathMLPGlobalAttributes,
+  MathMLlink.attributes
+
+# Core also allows an empty maction
+maction.content = MathMalignExpression+
 
 }
 
@@ -31,7 +38,14 @@ NonMathMLAtt = attribute (* - (local:* | m:*)) {xsd:string}
 MathMLPGlobalAttributes &=
 		   NonMathMLAtt*,
 		   attribute xref {text}?,
-                   attribute href {xsd:anyURI}?
+                   attribute href {xsd:anyURI}?,
+                   attribute scriptsizemultiplier {number}?,
+                   attribute scriptminsize {length-percentage}?,
+                   attribute infixlinebreakstyle {"before" | "after" | "duplicate"}?,
+                   attribute decimalcharacter {character}?
+
+mathsize.values |= "small" | "normal" | "big"
+maxsize.values |= "infinity"
 
 MathMalignExpression |= MalignExpression
 			    
@@ -98,8 +112,7 @@ mo.attributes &=
   attribute indentshiftfirst {length-percentage | "indentshift"}?,
   attribute indentalignlast {"left" | "center" | "right" | "auto" | "id" | "indentalign"}?,
   attribute indentshiftlast {length-percentage | "indentshift"}?,
-  attribute accent {mathml-boolean}?,
-  attribute maxsize {"infinity"}?
+  attribute accent {mathml-boolean}?
  
 
 mspace.attributes &= 
@@ -157,14 +170,7 @@ mfrac.attributes &=
 
 
 mstyle.attributes &= 
-  mstyle.specificattributes,
   mstyle.generalattributes
-
-mstyle.specificattributes =
-  attribute scriptsizemultiplier {number}?,
-  attribute scriptminsize {length-percentage}?,
-  attribute infixlinebreakstyle {"before" | "after" | "duplicate"}?,
-  attribute decimalpoint {character}?
 
 mstyle.generalattributes =
   attribute accent {mathml-boolean}?,
@@ -182,7 +188,6 @@ mstyle.generalattributes =
   attribute crossout {list {("none" | "updiagonalstrike" | "downdiagonalstrike" | "verticalstrike" | "horizontalstrike")*}}?,
   attribute denomalign {"left" | "center" | "right"}?,
   attribute depth {length-percentage}?,
-  attribute dir {"ltr" | "rtl"}?,
   attribute equalcolumns {mathml-boolean}?,
   attribute equalrows {mathml-boolean}?,
   attribute form {"prefix" | "infix" | "postfix"}?,
@@ -208,8 +213,6 @@ mstyle.generalattributes =
   attribute longdivstyle {"lefttop" | "stackedrightright" | "mediumstackedrightright" | "shortstackedrightright" | "righttop" | "left/\right" | "left)(right" | ":right=right" | "stackedleftleft" | "stackedleftlinetop"}?,
   attribute lquote {text}?,
   attribute lspace {length-percentage}?,
-  attribute mathsize {"small" | "normal" | "big" | length-percentage}?,
-  attribute mathvariant {"normal" | "bold" | "italic" | "bold-italic" | "double-struck" | "bold-fraktur" | "script" | "bold-script" | "fraktur" | "sans-serif" | "bold-sans-serif" | "sans-serif-italic" | "sans-serif-bold-italic" | "monospace" | "initial" | "tailed" | "looped" | "stretched"}?,
   attribute minlabelspacing {length-percentage}?,
   attribute minsize {length-percentage}?,
   attribute movablelimits {mathml-boolean}?,
@@ -238,9 +241,25 @@ mstyle.generalattributes =
   attribute width {length-percentage}?
 
 
-math.attributes &= mstyle.specificattributes
 math.attributes &= mstyle.generalattributes
-math.attributes &= attribute overflow {"linebreak" | "scroll" | "elide" | "truncate" | "scale"}?
+math.attributes &= 
+  attribute maxwidth {length-percentage}?,
+  attribute overflow {"linebreak" | "scroll" | "elide" | "truncate" | "scale"}?,
+  attribute altimg {xsd:anyURI}?,
+  attribute altimg-width {length-percentage}?,
+  attribute altimg-height {length-percentage}?,
+  attribute altimg-valign {length-percentage | "top" | "middle" | "bottom"}?,
+  attribute cdgroup {xsd:anyURI}?
+
+# Annotation keys, and references to external annotations
+annotation.keyattributes =
+  attribute definitionURL {xsd:anyURI}?,
+  attribute cd {xsd:NCName}?,
+  attribute name {xsd:NCName}?,
+  attribute src {xsd:anyURI}?
+
+annotation.attributes &= annotation.keyattributes
+annotation-xml.attributes &= annotation.keyattributes
 
 mfenced = element mfenced {mfenced.attributes, ImpliedMrow}
 mfenced.attributes = 
@@ -290,8 +309,7 @@ mtable.attributes &=
   attribute frame {linestyle}?,
   attribute framespacing {list {length-percentage, length-percentage}}?,
   attribute equalrows {mathml-boolean}?,
-  attribute equalcolumns {mathml-boolean}?,
-  attribute displaystyle {mathml-boolean}?
+  attribute equalcolumns {mathml-boolean}?
 
 
 mtr.attributes &= 
@@ -338,8 +356,7 @@ mscarries.attributes =
   MathMLPGlobalAttributes,
   attribute position {integer}?,
   attribute location {"w" | "nw" | "n" | "ne" | "e" | "se" | "s" | "sw"}?,
-  attribute crossout {list {("none" | "updiagonalstrike" | "downdiagonalstrike" | "verticalstrike" | "horizontalstrike")*}}?,
-  attribute scriptsizemultiplier {number}?
+  attribute crossout {list {("none" | "updiagonalstrike" | "downdiagonalstrike" | "verticalstrike" | "horizontalstrike")*}}?
 
 
 mscarry = element mscarry {mscarry.attributes, MsrowExpression*}

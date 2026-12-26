@@ -109,52 +109,21 @@
   </define>
   <define name="mglyph.deprecatedattributes">
     <optional>
-      <attribute name="fontfamily"/>
-    </optional>
-    <optional>
       <attribute name="index">
         <ref name="integer"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="mathvariant">
-        <choice>
-          <value>normal</value>
-          <value>bold</value>
-          <value>italic</value>
-          <value>bold-italic</value>
-          <value>double-struck</value>
-          <value>bold-fraktur</value>
-          <value>script</value>
-          <value>bold-script</value>
-          <value>fraktur</value>
-          <value>sans-serif</value>
-          <value>bold-sans-serif</value>
-          <value>sans-serif-italic</value>
-          <value>sans-serif-bold-italic</value>
-          <value>monospace</value>
-          <value>initial</value>
-          <value>tailed</value>
-          <value>looped</value>
-          <value>stretched</value>
-        </choice>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="mathsize">
-        <choice>
-          <value>small</value>
-          <value>normal</value>
-          <value>big</value>
-          <ref name="length-percentage"/>
-        </choice>
       </attribute>
     </optional>
   </define>
   <define name="mglyph.attributes" combine="interleave">
     <ref name="mglyph.deprecatedattributes"/>
   </define>
+  <!-- decimalpoint was renamed decimalcharacter in MathML 4 -->
   <define name="mstyle.deprecatedattributes">
+    <optional>
+      <attribute name="decimalpoint">
+        <ref name="character"/>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="veryverythinmathspace">
         <ref name="length-percentage"/>
@@ -205,6 +174,11 @@
         <data type="string"/>
       </attribute>
     </optional>
+    <optional>
+      <attribute name="decimalpoint">
+        <ref name="character"/>
+      </attribute>
+    </optional>
   </define>
   <define name="math.attributes" combine="interleave">
     <ref name="math.deprecatedattributes"/>
@@ -242,15 +216,6 @@
     <optional>
       <attribute name="background">
         <ref name="color"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="mathsize">
-        <choice>
-          <value>small</value>
-          <value>normal</value>
-          <value>big</value>
-        </choice>
       </attribute>
     </optional>
   </define>

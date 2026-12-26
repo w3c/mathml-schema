@@ -1,0 +1,20 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" cdgroup="http://www.example.com/cdgroup">
+ <apply encoding="e" definitionURL="u" lang="en">
+  <int/>
+  <bvar encoding="e" definitionURL="u"><ci>x</ci></bvar>
+  <lowlimit id="a"><cn>0</cn></lowlimit>
+  <uplimit id="b" class="limit"><cn type="rational">1<sep id="s"/>2</cn></uplimit>
+  <ci>x</ci>
+ </apply>
+ <bind encoding="e" definitionURL="u">
+  <forall/>
+  <bvar><ci>x</ci></bvar>
+  <condition id="c"><ci>P</ci></condition>
+  <interval closure="open-closed"><cn>0</cn><cn>1</cn></interval>
+  <ci>x</ci>
+ </bind>
+ <cerror encoding="e" definitionURL="u"><csymbol cd="error">e</csymbol></cerror>
+ <set type="multiset"><ci>x</ci></set>
+ <apply><tendsto type="above"/><ci>x</ci><cn>0</cn></apply>
+ <apply><root/><degree id="d"><cn>3</cn></degree><ci>x</ci></apply>
+</math>
