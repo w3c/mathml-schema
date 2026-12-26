@@ -114,7 +114,6 @@
     <xs:attribute name="attributionsrc"/>
     <xs:attribute name="download" type="m:mathml-boolean"/>
     <xs:attribute name="filename"/>
-    <xs:attribute name="href"/>
     <xs:attribute name="hreflang"/>
     <xs:attribute name="referrerpolicy"/>
     <xs:attribute name="rel"/>
@@ -143,6 +142,7 @@
     <xs:attribute name="id" type="xs:ID"/>
     <xs:attribute name="class" type="xs:NCName"/>
     <xs:attribute name="style" type="xs:string"/>
+    <xs:attribute name="lang"/>
     <xs:attribute name="dir">
       <xs:simpleType>
         <xs:restriction base="xs:token">
@@ -153,7 +153,7 @@
     </xs:attribute>
     <xs:attribute name="mathbackground" type="m:color"/>
     <xs:attribute name="mathcolor" type="m:color"/>
-    <xs:attribute name="mathsize" type="m:length-percentage"/>
+    <xs:attribute name="mathsize" type="m:mathsize.values"/>
     <xs:attribute name="mathvariant">
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -171,6 +171,13 @@
     <xs:attributeGroup ref="m:MathMLintentAttributes"/>
     <xs:attributeGroup ref="m:MathMLARIAattributes"/>
   </xs:attributeGroup>
+  <!-- mathml4-presentation.rnc adds the values that are not in Core -->
+  <xs:simpleType name="mathsize.values">
+    <xs:restriction base="m:length-percentage"/>
+  </xs:simpleType>
+  <xs:simpleType name="maxsize.values">
+    <xs:restriction base="m:length-percentage"/>
+  </xs:simpleType>
   <xs:attributeGroup name="math.attributes">
     <xs:attributeGroup ref="m:MathMLPGlobalAttributes"/>
     <xs:attribute name="display">
@@ -185,10 +192,13 @@
   </xs:attributeGroup>
   <xs:element name="annotation">
     <xs:complexType mixed="true">
-      <xs:attributeGroup ref="m:MathMLPGlobalAttributes"/>
-      <xs:attributeGroup ref="m:encoding"/>
+      <xs:attributeGroup ref="m:annotation.attributes"/>
     </xs:complexType>
   </xs:element>
+  <xs:attributeGroup name="annotation.attributes">
+    <xs:attributeGroup ref="m:MathMLPGlobalAttributes"/>
+    <xs:attributeGroup ref="m:encoding"/>
+  </xs:attributeGroup>
   <xs:group name="anyElement">
     <xs:sequence>
       <xs:any processContents="lax"/>
@@ -328,7 +338,7 @@
     <xs:attribute name="rspace" type="m:length-percentage"/>
     <xs:attribute name="stretchy" type="m:mathml-boolean"/>
     <xs:attribute name="symmetric" type="m:mathml-boolean"/>
-    <xs:attribute name="maxsize" type="m:length-percentage"/>
+    <xs:attribute name="maxsize" type="m:maxsize.values"/>
     <xs:attribute name="minsize" type="m:length-percentage"/>
     <xs:attribute name="largeop" type="m:mathml-boolean"/>
     <xs:attribute name="movablelimits" type="m:mathml-boolean"/>
@@ -404,12 +414,16 @@
     <xs:complexType>
       <xs:complexContent>
         <xs:extension base="m:ImpliedMrow">
-          <xs:attributeGroup ref="m:mrow.attributes"/>
-          <xs:attributeGroup ref="m:MathMLlink.attributes"/>
+          <xs:attributeGroup ref="m:a.attributes"/>
         </xs:extension>
       </xs:complexContent>
     </xs:complexType>
   </xs:element>
+  <xs:attributeGroup name="a.attributes">
+    <xs:attributeGroup ref="m:MathMLPGlobalAttributes"/>
+    <xs:attribute name="href"/>
+    <xs:attributeGroup ref="m:MathMLlink.attributes"/>
+  </xs:attributeGroup>
   <xs:element name="mfrac" substitutionGroup="m:MathExpression">
     <xs:complexType>
       <xs:sequence>
@@ -486,7 +500,6 @@
     <xs:attribute name="depth" type="m:mpadded-length-percentage"/>
     <xs:attribute name="width" type="m:mpadded-length-percentage"/>
     <xs:attribute name="lspace" type="m:mpadded-length-percentage"/>
-    <xs:attribute name="rspace" type="m:mpadded-length-percentage"/>
     <xs:attribute name="voffset" type="m:mpadded-length-percentage"/>
   </xs:attributeGroup>
   <xs:simpleType name="mpadded-length-percentage">
@@ -630,12 +643,17 @@
   <xs:element name="maction" substitutionGroup="m:MathExpression">
     <xs:complexType>
       <xs:complexContent>
-        <xs:extension base="m:ImpliedMrow">
+        <xs:extension base="m:maction.content">
           <xs:attributeGroup ref="m:maction.attributes"/>
         </xs:extension>
       </xs:complexContent>
     </xs:complexType>
   </xs:element>
+  <xs:complexType name="maction.content">
+    <xs:complexContent>
+      <xs:extension base="m:ImpliedMrow"/>
+    </xs:complexContent>
+  </xs:complexType>
   <xs:attributeGroup name="maction.attributes">
     <xs:attributeGroup ref="m:MathMLPGlobalAttributes"/>
     <xs:attribute name="actiontype"/>

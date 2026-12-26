@@ -1,0 +1,4 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+ <set type="bag"><ci>x</ci></set>
+ <interval closure="half-open"><cn>0</cn><cn>1</cn></interval>
+</math>

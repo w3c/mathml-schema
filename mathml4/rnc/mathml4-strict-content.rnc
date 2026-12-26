@@ -18,7 +18,7 @@ CommonAtt =
 
 math.strict = element math {math.attributes,ContExp*}
 
-math.attributes &= CommonAtt
+math.attributes &= CommonAtt, attribute cdgroup {xsd:anyURI}?
 
 ContExp = semantics-contexp | cn | ci | csymbol | apply | bind | share | cerror | cbytes | cs
 
@@ -32,14 +32,16 @@ semantics-ci = element semantics {CommonAtt,(ci|semantics-ci),
 semantics-contexp = element semantics {CommonAtt,MathExpression, 
   (annotation|annotation-xml)*}
 
-annotation |= element annotation {CommonAtt,text}
+annotation |= element annotation {annotation.attributes,text}
+
+annotation.attributes &= CommonAtt, cd?, name?, encoding?, src
 
 anyElement |=  element (* - m:*) {(attribute * {text}|text| anyElement)*}
 
 annotation-xml |= element annotation-xml {annotation-xml.attributes,
                                          (MathExpression*|anyElement*)}
 
-annotation-xml.attributes &= CommonAtt, cd?, encoding?
+annotation-xml.attributes &= CommonAtt, cd?, name?, encoding?, src
 
 encoding &= attribute encoding {xsd:string}
 
@@ -64,12 +66,14 @@ src = attribute src {xsd:anyURI}?
 BvarQ = bvar*
 bvar = element bvar {CommonAtt, (ci | semantics-ci)}
 
-apply = element apply {CommonAtt,apply.content}
+apply = element apply {apply.attributes,apply.content}
+apply.attributes = CommonAtt
 apply.content = ContExp+
 
 
-bind = element bind {CommonAtt,bind.content}
-bind.content = ContExp,bvar*,ContExp
+bind = element bind {bind.attributes,bind.content}
+bind.attributes = CommonAtt
+bind.content = ContExp,bvar+,ContExp
 
 share = element share {CommonAtt, src, empty}
 

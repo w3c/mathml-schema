@@ -33,5 +33,26 @@
     </define>
   </include>
   <!-- Content  MathML -->
-  <include href="mathml4-content.rng"/>
+  <include href="mathml4-content.rng">
+    <!--
+      The presentation schema already declares these attributes on the
+      elements that the two schemas share. RELAX NG does not allow an
+      attribute to be declared twice on the same element.
+    -->
+    <define name="math.attributes" combine="interleave">
+      <empty/>
+    </define>
+    <define name="annotation.attributes" combine="interleave">
+      <empty/>
+    </define>
+    <define name="annotation-xml.attributes" combine="interleave">
+      <empty/>
+    </define>
+    <define name="encoding" combine="interleave">
+      <empty/>
+    </define>
+    <define name="MathMLDataAttributes" combine="interleave">
+      <empty/>
+    </define>
+  </include>
 </grammar>

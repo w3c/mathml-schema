@@ -50,14 +50,13 @@ MathMLPGlobalAttributes &= attribute other {text}?
 
 
 mglyph.deprecatedattributes =
-  attribute fontfamily {text}?,
-  attribute index {integer}?,
-  attribute mathvariant {"normal" | "bold" | "italic" | "bold-italic" | "double-struck" | "bold-fraktur" | "script" | "bold-script" | "fraktur" | "sans-serif" | "bold-sans-serif" | "sans-serif-italic" | "sans-serif-bold-italic" | "monospace" | "initial" | "tailed" | "looped" | "stretched"}?,
-  attribute mathsize {"small" | "normal" | "big" | length-percentage}?
+  attribute index {integer}?
 
 mglyph.attributes &= mglyph.deprecatedattributes
 
+# decimalpoint was renamed decimalcharacter in MathML 4
 mstyle.deprecatedattributes =
+  attribute decimalpoint {character}?,
   attribute veryverythinmathspace {length-percentage}?,
   attribute verythinmathspace {length-percentage}?,
   attribute thinmathspace {length-percentage}?,
@@ -70,7 +69,8 @@ mstyle.attributes &= mstyle.deprecatedattributes
 
 
 math.deprecatedattributes = attribute mode {xsd:string}?,
-                            attribute macros {xsd:string}?
+                            attribute macros {xsd:string}?,
+                            attribute decimalpoint {character}?
 
 math.attributes &= math.deprecatedattributes
 
@@ -81,8 +81,7 @@ DeprecatedTokenAtt =
   attribute fontstyle {"normal" | "italic"}?,
   attribute fontsize {length-percentage}?,
   attribute color {color}?,
-  attribute background {color}?,
-  attribute mathsize {"small" | "normal" | "big" }?
+  attribute background {color}?
 
 mstyle.attributes &= DeprecatedTokenAtt
 mstyle.attributes &= DeprecatedMoAtt

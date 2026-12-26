@@ -34,6 +34,11 @@
   </define>
   <define name="math.attributes" combine="interleave">
     <ref name="CommonAtt"/>
+    <optional>
+      <attribute name="cdgroup">
+        <data type="anyURI"/>
+      </attribute>
+    </optional>
   </define>
   <define name="ContExp">
     <choice>
@@ -98,9 +103,22 @@
   </define>
   <define name="annotation" combine="choice">
     <element name="annotation">
-      <ref name="CommonAtt"/>
+      <ref name="annotation.attributes"/>
       <text/>
     </element>
+  </define>
+  <define name="annotation.attributes" combine="interleave">
+    <ref name="CommonAtt"/>
+    <optional>
+      <ref name="cd"/>
+    </optional>
+    <optional>
+      <ref name="name"/>
+    </optional>
+    <optional>
+      <ref name="encoding"/>
+    </optional>
+    <ref name="src"/>
   </define>
   <define name="anyElement" combine="choice">
     <element>
@@ -139,8 +157,12 @@
       <ref name="cd"/>
     </optional>
     <optional>
+      <ref name="name"/>
+    </optional>
+    <optional>
       <ref name="encoding"/>
     </optional>
+    <ref name="src"/>
   </define>
   <define name="encoding" combine="interleave">
     <attribute name="encoding">
@@ -229,9 +251,12 @@
   </define>
   <define name="apply">
     <element name="apply">
-      <ref name="CommonAtt"/>
+      <ref name="apply.attributes"/>
       <ref name="apply.content"/>
     </element>
+  </define>
+  <define name="apply.attributes">
+    <ref name="CommonAtt"/>
   </define>
   <define name="apply.content">
     <oneOrMore>
@@ -240,15 +265,18 @@
   </define>
   <define name="bind">
     <element name="bind">
-      <ref name="CommonAtt"/>
+      <ref name="bind.attributes"/>
       <ref name="bind.content"/>
     </element>
   </define>
+  <define name="bind.attributes">
+    <ref name="CommonAtt"/>
+  </define>
   <define name="bind.content">
     <ref name="ContExp"/>
-    <zeroOrMore>
+    <oneOrMore>
       <ref name="bvar"/>
-    </zeroOrMore>
+    </oneOrMore>
     <ref name="ContExp"/>
   </define>
   <define name="share">

@@ -16,6 +16,15 @@ anyElement =  element (* - m:*) {(attribute * {text}|text| anyElement)*}
 		
 
 # Content  MathML
-include "mathml4-content.rnc" 
+include "mathml4-content.rnc" {
+# The presentation schema already declares these attributes on the
+# elements that the two schemas share. RELAX NG does not allow an
+# attribute to be declared twice on the same element.
+math.attributes &= empty
+annotation.attributes &= empty
+annotation-xml.attributes &= empty
+encoding &= empty
+MathMLDataAttributes &= empty
+}
 
 

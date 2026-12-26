@@ -1,0 +1,7 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" cdgroup="http://www.example.com/cdgroup">
+ <semantics>
+  <bind><csymbol cd="quant1">forall</csymbol><bvar><ci>x</ci></bvar><bvar><ci>y</ci></bvar><ci>P</ci></bind>
+  <annotation cd="mathmlkeys" name="alternate-representation" encoding="application/x-tex" src="p.tex"/>
+  <annotation-xml cd="mathmlkeys" name="contentequiv" encoding="MathML-Content" src="p.xml"/>
+ </semantics>
+</math>

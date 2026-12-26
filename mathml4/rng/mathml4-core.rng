@@ -296,9 +296,6 @@
       <attribute name="filename"/>
     </optional>
     <optional>
-      <attribute name="href"/>
-    </optional>
-    <optional>
       <attribute name="hreflang"/>
     </optional>
     <optional>
@@ -365,6 +362,9 @@
       </attribute>
     </optional>
     <optional>
+      <attribute name="lang"/>
+    </optional>
+    <optional>
       <attribute name="dir">
         <choice>
           <value>ltr</value>
@@ -384,7 +384,7 @@
     </optional>
     <optional>
       <attribute name="mathsize">
-        <ref name="length-percentage"/>
+        <ref name="mathsize.values"/>
       </attribute>
     </optional>
     <optional>
@@ -425,6 +425,13 @@
     <!-- No specified behavior in Core, see WAI-ARIA -->
     <ref name="MathMLARIAattributes"/>
   </define>
+  <!-- mathml4-presentation.rnc adds the values that are not in Core -->
+  <define name="mathsize.values">
+    <ref name="length-percentage"/>
+  </define>
+  <define name="maxsize.values">
+    <ref name="length-percentage"/>
+  </define>
   <define name="math.attributes">
     <ref name="MathMLPGlobalAttributes"/>
     <optional>
@@ -442,12 +449,15 @@
   </define>
   <define name="annotation">
     <element name="annotation">
-      <ref name="MathMLPGlobalAttributes"/>
-      <optional>
-        <ref name="encoding"/>
-      </optional>
+      <ref name="annotation.attributes"/>
       <text/>
     </element>
+  </define>
+  <define name="annotation.attributes">
+    <ref name="MathMLPGlobalAttributes"/>
+    <optional>
+      <ref name="encoding"/>
+    </optional>
   </define>
   <define name="anyElement">
     <element>
@@ -664,7 +674,7 @@
     </optional>
     <optional>
       <attribute name="maxsize">
-        <ref name="length-percentage"/>
+        <ref name="maxsize.values"/>
       </attribute>
     </optional>
     <optional>
@@ -766,10 +776,16 @@
   </define>
   <define name="a">
     <element name="a">
-      <ref name="mrow.attributes"/>
-      <ref name="MathMLlink.attributes"/>
+      <ref name="a.attributes"/>
       <ref name="ImpliedMrow"/>
     </element>
+  </define>
+  <define name="a.attributes">
+    <ref name="MathMLPGlobalAttributes"/>
+    <optional>
+      <attribute name="href"/>
+    </optional>
+    <ref name="MathMLlink.attributes"/>
   </define>
   <define name="mfrac">
     <element name="mfrac">
@@ -848,11 +864,6 @@
     </optional>
     <optional>
       <attribute name="lspace">
-        <ref name="mpadded-length-percentage"/>
-      </attribute>
-    </optional>
-    <optional>
-      <attribute name="rspace">
         <ref name="mpadded-length-percentage"/>
       </attribute>
     </optional>
@@ -1018,8 +1029,11 @@
   <define name="maction">
     <element name="maction">
       <ref name="maction.attributes"/>
-      <ref name="ImpliedMrow"/>
+      <ref name="maction.content"/>
     </element>
+  </define>
+  <define name="maction.content">
+    <ref name="ImpliedMrow"/>
   </define>
   <define name="maction.attributes">
     <ref name="MathMLPGlobalAttributes"/>

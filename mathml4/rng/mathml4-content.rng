@@ -67,21 +67,32 @@
         </choice>
       </zeroOrMore>
     </define>
-    <define name="annotation-xml.attributes" combine="choice">
+    <define name="annotation.attributes" combine="interleave">
       <ref name="CommonAtt"/>
+      <ref name="DefEncAtt"/>
       <optional>
         <ref name="cd"/>
       </optional>
       <optional>
         <ref name="name"/>
       </optional>
+      <ref name="src"/>
+    </define>
+    <define name="annotation-xml.attributes" combine="interleave">
+      <ref name="CommonAtt"/>
+      <ref name="DefEncAtt"/>
       <optional>
-        <ref name="encoding"/>
+        <ref name="cd"/>
       </optional>
+      <optional>
+        <ref name="name"/>
+      </optional>
+      <ref name="src"/>
     </define>
     <define name="bvar">
       <element name="bvar">
         <ref name="CommonAtt"/>
+        <ref name="DefEncAtt"/>
         <interleave>
           <choice>
             <ref name="ci"/>
@@ -98,6 +109,14 @@
       <ref name="DefEncAtt"/>
     </define>
     <define name="cs.attributes">
+      <ref name="CommonAtt"/>
+      <ref name="DefEncAtt"/>
+    </define>
+    <define name="cerror.attributes">
+      <ref name="CommonAtt"/>
+      <ref name="DefEncAtt"/>
+    </define>
+    <define name="apply.attributes">
       <ref name="CommonAtt"/>
       <ref name="DefEncAtt"/>
     </define>
@@ -118,8 +137,21 @@
         </group>
       </choice>
     </define>
+    <define name="bind.attributes">
+      <ref name="CommonAtt"/>
+      <ref name="DefEncAtt"/>
+    </define>
     <define name="bind.content">
-      <ref name="apply.content"/>
+      <ref name="ContExp"/>
+      <oneOrMore>
+        <ref name="bvar"/>
+      </oneOrMore>
+      <zeroOrMore>
+        <ref name="Qualifier"/>
+      </zeroOrMore>
+      <oneOrMore>
+        <ref name="ContExp"/>
+      </oneOrMore>
     </define>
   </include>
   <define name="NonMathMLAtt" combine="choice">
@@ -159,6 +191,9 @@
       </attribute>
     </optional>
     <optional>
+      <attribute name="lang"/>
+    </optional>
+    <optional>
       <attribute name="href">
         <data type="anyURI"/>
       </attribute>
@@ -177,6 +212,7 @@
   </define>
   <define name="sep">
     <element name="sep">
+      <ref name="CommonAtt"/>
       <empty/>
     </element>
   </define>
@@ -212,21 +248,25 @@
   </define>
   <define name="domainofapplication">
     <element name="domainofapplication">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
   <define name="condition">
     <element name="condition">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
   <define name="uplimit">
     <element name="uplimit">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
   <define name="lowlimit">
     <element name="lowlimit">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
@@ -240,21 +280,32 @@
   </define>
   <define name="degree">
     <element name="degree">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
   <define name="momentabout">
     <element name="momentabout">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
   <define name="logbase">
     <element name="logbase">
+      <ref name="CommonAtt"/>
       <ref name="ContExp"/>
     </element>
   </define>
   <define name="type">
     <attribute name="type"/>
+  </define>
+  <define name="set.type">
+    <attribute name="type">
+      <choice>
+        <value>set</value>
+        <value>multiset</value>
+      </choice>
+    </attribute>
   </define>
   <define name="order">
     <attribute name="order">
@@ -265,7 +316,14 @@
     </attribute>
   </define>
   <define name="closure">
-    <attribute name="closure"/>
+    <attribute name="closure">
+      <choice>
+        <value>open</value>
+        <value>closed</value>
+        <value>open-closed</value>
+        <value>closed-open</value>
+      </choice>
+    </attribute>
   </define>
   <define name="ContExp" combine="choice">
     <ref name="piecewise"/>
@@ -884,7 +942,7 @@
       <ref name="CommonAtt"/>
       <ref name="DefEncAtt"/>
       <optional>
-        <ref name="type"/>
+        <ref name="set.type"/>
       </optional>
       <zeroOrMore>
         <ref name="BvarQ"/>

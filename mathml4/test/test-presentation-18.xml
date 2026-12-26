@@ -1,0 +1,13 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" maxwidth="20em" overflow="scroll" altimg="i.png" altimg-width="5em" altimg-height="2em" altimg-valign="middle" alttext="x" cdgroup="http://www.example.com/cdgroup" decimalcharacter=",">
+ <mstyle scriptsizemultiplier="0.8" scriptminsize="6pt" infixlinebreakstyle="after" decimalcharacter="," mathsize="big" dir="rtl"><mi>x</mi></mstyle>
+ <mrow scriptsizemultiplier="0.8" scriptminsize="6pt" infixlinebreakstyle="after" lang="en"><mi mathsize="small">x</mi></mrow>
+ <mstack decimalcharacter=","><mn>1,5</mn><mscarries scriptsizemultiplier="0.8"><none/></mscarries></mstack>
+ <mo maxsize="infinity">(</mo>
+ <mo maxsize="2em">(</mo>
+ <a href="u" rel="help"><mi href="v">x</mi></a>
+ <semantics>
+  <mi>x</mi>
+  <annotation cd="mathmlkeys" name="alternate-representation" encoding="image/png" definitionURL="u" src="x.png"/>
+  <annotation-xml cd="mathmlkeys" name="alternate-representation" encoding="MathML-Presentation" definitionURL="u" src="x.xml"/>
+ </semantics>
+</math>

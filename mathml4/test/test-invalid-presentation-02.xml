@@ -1,0 +1,6 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" altimg-valign="center">
+ <mstyle decimalpoint=","><mi>x</mi></mstyle>
+ <mi rel="help">x</mi>
+ <mpadded rspace="1em"><mi>x</mi></mpadded>
+ <maction actiontype="toggle"/>
+</math>

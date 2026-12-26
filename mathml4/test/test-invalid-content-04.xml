@@ -1,0 +1,4 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+ <bind><forall/><ci>P</ci></bind>
+ <bind><forall/><bvar><ci>x</ci></bvar></bind>
+</math>
