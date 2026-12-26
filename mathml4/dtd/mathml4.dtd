@@ -9,7 +9,7 @@
      application for describing mathematical notation and capturing
      both its structure and content.
 
-     Copyright &#xa9; 1998-2019 W3C&#xae; (MIT, ERCIM, Keio, Beihang), All Rights 
+     Copyright &#xa9; 1998-2026 W3C&#xae; (MIT, ERCIM, Keio, Beihang), All Rights 
      Reserved. W3C liability, trademark, document use and software
      licensing rules apply. 
 
@@ -110,8 +110,15 @@
 
 <!ENTITY % BvarQ "(%bvar.qname;)*">
 
-<!ENTITY % DomainQ "(%domainofapplication.qname;|%condition.qname;
-                     |(%lowlimit.qname;,%uplimit.qname;?))*">
+<!-- interval is both a qualifier and a content expression. To keep the
+     content models deterministic, runs of qualifiers absorb any interval
+     elements, and what follows must then start with a ContExp.nointerval.
+-->
+<!ENTITY % DomainQ.class "%domainofapplication.qname;|%condition.qname;
+                          |%interval.qname;
+                          |(%lowlimit.qname;,%uplimit.qname;?)">
+
+<!ENTITY % DomainQ "(%DomainQ.class;)*">
 
 <!ENTITY % constant-arith.mmlclass "%exponentiale.qname;|%imaginaryi.qname;
                                  |%notanumber.qname;|%true.qname;
@@ -216,10 +223,10 @@
 <!ENTITY % CommonDeprecatedAtt "
   other CDATA #IMPLIED">
 
-<!ENTITY % Qualifier "(%DomainQ;)|%degree.qname;|%momentabout.qname;
+<!ENTITY % Qualifier "%DomainQ.class;|%degree.qname;|%momentabout.qname;
                       |%logbase.qname;">
 
-<!ENTITY % ContExp "%piecewise.qname;|%DeprecatedContExp;|%interval.mmlclass;
+<!ENTITY % ContExp.nointerval "%piecewise.qname;|%DeprecatedContExp;
                     |%unary-functional.mmlclass;|%lambda.mmlclass;
                     |%nary-functional.mmlclass;|%binary-arith.mmlclass;
                     |%unary-arith.mmlclass;|%nary-minmax.mmlclass;
@@ -240,11 +247,16 @@
                     |%ci.qname;|%csymbol.qname;|%apply.qname;|%bind.qname;
                     |%share.qname;|%cerror.qname;|%cbytes.qname;|%cs.qname;">
 
+<!ENTITY % ContExp "%interval.mmlclass;|%ContExp.nointerval;">
+
+<!-- zero or more content expressions after a run of qualifiers -->
+<!ENTITY % ContExpTail "((%ContExp.nointerval;),(%ContExp;)*)?">
+
+<!-- Link attributes of mrow and a. href is in CommonAtt. -->
 <!ENTITY % MathMLlink.attributes "
    attributionsrc CDATA #IMPLIED
    download CDATA #IMPLIED
    filename CDATA #IMPLIED
-   href CDATA #IMPLIED
    hreflang CDATA #IMPLIED
    referrerpolicy CDATA #IMPLIED
    rel CDATA #IMPLIED
@@ -262,25 +274,36 @@
   xref %MMLIDREFTYPE; #IMPLIED
   class CDATA #IMPLIED
   style CDATA #IMPLIED
-  %MathMLlink.attributes;
+  lang CDATA #IMPLIED
+  href CDATA #IMPLIED
   data-other CDATA #IMPLIED
   intent CDATA #IMPLIED
   arg CDATA #IMPLIED
   %CommonDeprecatedAtt;
   ">
 
-<!ENTITY % apply.content "(%ContExp;),(%BvarQ;),(%Qualifier;)*,
-                          (%ContExp;)*">
+<!ENTITY % DefEncAtt "
+  encoding CDATA #IMPLIED
+  definitionURL CDATA #IMPLIED">
+
+<!ENTITY % apply.content "(%ContExp;),%BvarQ;,(%Qualifier;)*,
+                          %ContExpTail;">
 
 <!ELEMENT %apply.qname; (%apply.content;)>
 <!ATTLIST %apply.qname;
-  %CommonAtt;>
+  %CommonAtt;
+  %DefEncAtt;>
 
-<!ENTITY % bind.content "%apply.content;">
+<!-- bind requires at least one bvar. It also requires a body, which a
+     deterministic model cannot enforce because the body may be an interval.
+-->
+<!ENTITY % bind.content "(%ContExp;),(%bvar.qname;)+,(%Qualifier;)*,
+                         %ContExpTail;">
 
 <!ELEMENT %bind.qname; (%bind.content;)>
 <!ATTLIST %bind.qname;
-  %CommonAtt;>
+  %CommonAtt;
+  %DefEncAtt;>
 
 <!ENTITY % src "
   src CDATA #IMPLIED">
@@ -293,17 +316,14 @@
 <!ELEMENT %cerror.qname; (%csymbol.qname;,(%ContExp;)*)>
 
 <!ATTLIST %cerror.qname;
-  %CommonAtt;>
+  %CommonAtt;
+  %DefEncAtt;>
 
 <!ELEMENT %cbytes.qname; (#PCDATA)>
 
 <!ENTITY % base64 "CDATA">
 
 <!ELEMENT %cs.qname; (#PCDATA)>
-
-<!ENTITY % DefEncAtt "
-  encoding CDATA #IMPLIED
-  definitionURL CDATA #IMPLIED">
 
 <!ATTLIST %cn.qname;
   %CommonAtt;
@@ -328,7 +348,8 @@
 <!ELEMENT %bvar.qname; ((%degree.qname;,(%ci.qname;|%semantics.qname;))
                       |((%ci.qname;|%semantics.qname;),(%degree.qname;)?))>
 <!ATTLIST %bvar.qname;
-  %CommonAtt;>
+  %CommonAtt;
+  %DefEncAtt;>
 
 <!ATTLIST %cbytes.qname;
   %CommonAtt;
@@ -342,20 +363,36 @@
   base CDATA #REQUIRED">
 
 <!ELEMENT %sep.qname; EMPTY>
+<!ATTLIST %sep.qname;
+  %CommonAtt;>
 
 <!ELEMENT %domainofapplication.qname; (%ContExp;)>
+<!ATTLIST %domainofapplication.qname;
+  %CommonAtt;>
 
 <!ELEMENT %condition.qname; (%ContExp;)>
+<!ATTLIST %condition.qname;
+  %CommonAtt;>
 
 <!ELEMENT %uplimit.qname; (%ContExp;)>
+<!ATTLIST %uplimit.qname;
+  %CommonAtt;>
 
 <!ELEMENT %lowlimit.qname; (%ContExp;)>
+<!ATTLIST %lowlimit.qname;
+  %CommonAtt;>
 
 <!ELEMENT %degree.qname; (%ContExp;)>
+<!ATTLIST %degree.qname;
+  %CommonAtt;>
 
 <!ELEMENT %momentabout.qname; (%ContExp;)>
+<!ATTLIST %momentabout.qname;
+  %CommonAtt;>
 
 <!ELEMENT %logbase.qname; (%ContExp;)>
+<!ATTLIST %logbase.qname;
+  %CommonAtt;>
 
 <!ENTITY % type "
   type CDATA #REQUIRED">
@@ -366,7 +403,8 @@
 <!ENTITY % closure "
   closure CDATA #REQUIRED">
 
-<!ELEMENT %piecewise.qname; (%piece.qname;|%otherwise.qname;)*>
+<!ELEMENT %piecewise.qname; ((%piece.qname;)*,
+                           (%otherwise.qname;,(%piece.qname;)*)?)>
 <!ATTLIST %piecewise.qname;
   %CommonAtt;
   %DefEncAtt;>
@@ -397,7 +435,7 @@
 <!ATTLIST %interval.qname;
   %CommonAtt;
   %DefEncAtt;
-  closure CDATA #IMPLIED>
+  closure (open|closed|open-closed|closed-open) #IMPLIED>
 
 <!ELEMENT %inverse.qname; EMPTY>
 <!ATTLIST %inverse.qname;
@@ -439,7 +477,7 @@
   %CommonAtt;
   %DefEncAtt;>
 
-<!ELEMENT %lambda.qname; ((%BvarQ;),(%DomainQ;),(%ContExp;))>
+<!ELEMENT %lambda.qname; (%BvarQ;,%DomainQ;,(%ContExp.nointerval;)?)>
 <!ATTLIST %lambda.qname;
   %CommonAtt;
   %DefEncAtt;>
@@ -675,13 +713,13 @@
   %CommonAtt;
   %DefEncAtt;>
 
-<!ELEMENT %set.qname; ((%BvarQ;)*,(%DomainQ;)*,(%ContExp;)*)>
+<!ELEMENT %set.qname; (%BvarQ;,%DomainQ;,%ContExpTail;)>
 <!ATTLIST %set.qname;
   %CommonAtt;
   %DefEncAtt;
-  type CDATA #IMPLIED>
+  type (set|multiset) #IMPLIED>
 
-<!ELEMENT %list.qname; ((%BvarQ;)*,(%DomainQ;)*,(%ContExp;)*)>
+<!ELEMENT %list.qname; (%BvarQ;,%DomainQ;,%ContExpTail;)>
 <!ATTLIST %list.qname;
   %CommonAtt;
   %DefEncAtt;
@@ -902,17 +940,17 @@
   %CommonAtt;
   %DefEncAtt;>
 
-<!ELEMENT %vector.qname; ((%BvarQ;),(%DomainQ;),(%ContExp;)*)>
+<!ELEMENT %vector.qname; (%BvarQ;,%DomainQ;,%ContExpTail;)>
 <!ATTLIST %vector.qname;
   %CommonAtt;
   %DefEncAtt;>
 
-<!ELEMENT %matrix.qname; ((%BvarQ;),(%DomainQ;),(%ContExp;)*)>
+<!ELEMENT %matrix.qname; (%BvarQ;,%DomainQ;,%ContExpTail;)>
 <!ATTLIST %matrix.qname;
   %CommonAtt;
   %DefEncAtt;>
 
-<!ELEMENT %matrixrow.qname; ((%BvarQ;),(%DomainQ;),(%ContExp;)*)>
+<!ELEMENT %matrixrow.qname; (%BvarQ;,%DomainQ;,%ContExpTail;)>
 <!ATTLIST %matrixrow.qname;
   %CommonAtt;
   %DefEncAtt;>
@@ -1052,11 +1090,6 @@
 
 <!ENTITY % columnalignstyle "left|center|right">
 
-<!ENTITY % notationstyle "longdiv|actuarial|radical|box|roundedbox
-                          |circle|left|right|top|bottom|updiagonalstrike
-                          |downdiagonalstrike|verticalstrike
-                          |horizontalstrike|madruwb">
-
 <!ENTITY % idref "#PCDATA">
 
 <!ENTITY % unsigned-integer "CDATA">
@@ -1184,10 +1217,6 @@
  onpaste CDATA #IMPLIED
  ">
 
-<!ENTITY % MathMLdataAttributes "
- data-other CDATA #IMPLIED
- ">
-
 <!ENTITY % MathMLariaAttributes "
  aria-label CDATA #IMPLIED
  aria-describedby CDATA #IMPLIED
@@ -1196,6 +1225,13 @@
  ">
 
 <!ENTITY % MathMLBoolean "TRUE|FALSE|true|false">
+
+<!-- Attributes specified in full MathML but not in MathML Core -->
+<!ENTITY % FullPresAtt "
+  scriptsizemultiplier %number; #IMPLIED
+  scriptminsize %length; #IMPLIED
+  infixlinebreakstyle (before|after|duplicate) #IMPLIED
+  decimalcharacter %character; #IMPLIED">
 
 <!ENTITY % CommonPresAtt "
   mathvariant (normal|bold|italic|bold-italic|double-struck|bold-fraktur
@@ -1215,8 +1251,8 @@
   autofocus (%MathMLBoolean;) #IMPLIED
   tabindex CDATA #IMPLIED
   nonce CDATA #IMPLIED
+  %FullPresAtt;
   %MathMLoneventAttributes;
-  %MathMLdataAttributes;
   %MathMLariaAttributes;
   ">
 
@@ -1299,11 +1335,6 @@
 
 <!ENTITY % mglyph.deprecatedattributes "
   index %integer; #IMPLIED
-  mathvariant (normal|bold|italic|bold-italic|double-struck|bold-fraktur
-               |script|bold-script|fraktur|sans-serif|bold-sans-serif
-               |sans-serif-italic|sans-serif-bold-italic|monospace
-               |initial|tailed|looped|stretched) #IMPLIED
-  mathsize CDATA #IMPLIED
   %DeprecatedTokenAtt;">
 
 <!ENTITY % mglyph.attributes "
@@ -1374,7 +1405,7 @@ before including this DTD
 <!ATTLIST %matha.qname;
   %CommonAtt;
   %CommonPresAtt;
-  dir (ltr|rtl) #IMPLIED>
+  %MathMLlink.attributes;>
 
 ]]>
 <!-- End of conditional declaration of a -->
@@ -1383,7 +1414,7 @@ before including this DTD
 <!ATTLIST %mrow.qname;
   %CommonAtt;
   %CommonPresAtt;
-  dir (ltr|rtl) #IMPLIED>
+  %MathMLlink.attributes;>
 
 
 <!ELEMENT %mfrac.qname; ((%MathExpression;),(%MathExpression;))>
@@ -1437,7 +1468,6 @@ before including this DTD
   crossout CDATA #IMPLIED
   denomalign (left|center|right) #IMPLIED
   depth %length; #IMPLIED
-  dir (ltr|rtl) #IMPLIED
   edge (left|right) #IMPLIED
   equalcolumns (%MathMLBoolean;) #IMPLIED
   equalrows (%MathMLBoolean;) #IMPLIED
@@ -1466,11 +1496,6 @@ before including this DTD
   longdivstyle CDATA #IMPLIED
   lquote CDATA #IMPLIED
   lspace %length; #IMPLIED
-  mathsize CDATA #IMPLIED
-  mathvariant (normal|bold|italic|bold-italic|double-struck|bold-fraktur
-               |script|bold-script|fraktur|sans-serif|bold-sans-serif
-               |sans-serif-italic|sans-serif-bold-italic|monospace
-               |initial|tailed|looped|stretched) #IMPLIED
   maxsize CDATA #IMPLIED
   minlabelspacing %length; #IMPLIED
   minsize %length; #IMPLIED
@@ -1500,12 +1525,8 @@ before including this DTD
   valign %length; #IMPLIED
   width %length; #IMPLIED">
 
+<!-- decimalpoint was renamed decimalcharacter in MathML 4 -->
 <!ENTITY % mstyle.specificattributes "
-  scriptlevel %integer; #IMPLIED
-  displaystyle (%MathMLBoolean;) #IMPLIED
-  scriptsizemultiplier %number; #IMPLIED
-  scriptminsize %length; #IMPLIED
-  infixlinebreakstyle (before|after|duplicate) #IMPLIED
   decimalpoint %character; #IMPLIED">
 
 <!ATTLIST %mstyle.qname;
@@ -1633,7 +1654,6 @@ before including this DTD
   framespacing CDATA #IMPLIED
   equalrows (%MathMLBoolean;) #IMPLIED
   equalcolumns (%MathMLBoolean;) #IMPLIED
-  displaystyle (%MathMLBoolean;) #IMPLIED
   side (left|right|leftoverlap|rightoverlap) #IMPLIED
   minlabelspacing %length; #IMPLIED>
 
@@ -1708,8 +1728,7 @@ before including this DTD
   %CommonPresAtt;
   position %integer; #IMPLIED
   location (w|nw|n|ne|e|se|s|sw) #IMPLIED
-  crossout CDATA #IMPLIED
-  scriptsizemultiplier %number; #IMPLIED>
+  crossout CDATA #IMPLIED>
 
 <!ELEMENT %mscarry.qname; (%MsrowExpression;)*>
 
@@ -1739,8 +1758,12 @@ before including this DTD
   mode CDATA #IMPLIED
   macros CDATA #IMPLIED">
 
+<!ENTITY % schemaLocation "
+  %Schema.prefix;:schemaLocation CDATA #IMPLIED">
+
 <!ATTLIST %math.qname;
   %CommonAtt;
+  %schemaLocation;
   display (block|inline) #IMPLIED
   maxwidth %length; #IMPLIED
   overflow (linebreak|scroll|elide|truncate|scale) #IMPLIED
@@ -1763,6 +1786,7 @@ before including this DTD
 
 <!ENTITY % annotation.attributes "
   %CommonAtt;
+  %CommonPresAtt;
   cd CDATA #IMPLIED
   name CDATA #IMPLIED
   %DefEncAtt;
@@ -1785,6 +1809,7 @@ before including this DTD
 
 <!ATTLIST %semantics.qname;
   %CommonAtt;
+  %CommonPresAtt;
   %DefEncAtt;
   cd CDATA #IMPLIED
   name CDATA #IMPLIED>
